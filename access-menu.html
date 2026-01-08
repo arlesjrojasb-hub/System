@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Access</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="corner-grid">
+            <button class="corner-button" onclick="goToInfo()">INFO</button>
+            <button class="corner-button" onclick="goToIndividuals()">IMPORTANT INDIVIDUALS</button>
+            <button class="corner-button" onclick="goToCredits()">CREDITS</button>
+            <button class="corner-button" onclick="goToAccess()">ACCESS</button>
+        </div>
+    </div>
+    
+    <button class="nav-button" onclick="window.location.href='second-question.html'">← BACK</button>
+    
+    <audio id="ambientSound" loop>
+        <source src="ambient.mp3" type="audio/mpeg">
+        <source src="ambient.ogg" type="audio/ogg">
+    </audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Important Data</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="random-container" id="randomContainer">
+        <button class="random-button" onclick="goToPowerSystem()" style="top: 10%; left: 15%;">POWER SYSTEM</button>
+        <button class="random-button moving-button" onclick="goToCosmicErrors()" style="top: 20%; left: 70%;">COSMIC ERRORS</button>
+        <button class="random-button" onclick="goToUniqueAbilities()" style="top: 35%; left: 25%;">UNIQUE ABILITIES</button>
+        <button class="random-button moving-button" onclick="exitSystem()" style="top: 45%; left: 80%;">ERROR</button>
+        <button class="random-button" onclick="goToCosmology()" style="top: 15%; left: 45%;">COSMOLOGY</button>
+        <button class="random-button moving-button" onclick="goToImmortalityTypes()" style="top: 75%; left: 20%;">IMMORTALITY</button>
+        <button class="random-button" onclick="goToManaSystem()" style="top: 30%; left: 65%;">MANA SYSTEM</button>
+        <button class="random-button moving-button" onclick="exitSystem()" style="top: 85%; left: 75%;">ERROR</button>
+        <button class="random-button" onclick="goToRacesMap()" style="top: 50%; left: 10%;">RACES MAP</button>
+        <button class="random-button" onclick="exitSystem()" style="top: 70%; left: 60%;">ERROR</button>
+        <button class="random-button moving-button" onclick="exitSystem()" style="top: 25%; left: 85%;">ERROR</button>
+    </div>
+    
+    <button class="nav-button" onclick="window.location.href='access-menu.html'">← BACK</button>
+    
+    <audio id="ambientSound" loop preload="none">
+        <source src="ambient.mp3" type="audio/mpeg">
+        <source src="ambient.ogg" type="audio/ogg">
+    </audio>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+// Comandos para subir a GitHub (ejecutar desde la carpeta "Pagina neocities")
+
+git init
+git add .
+git commit -m "Initial commit - Cosmic System Website"
+git branch -M main
+git remote add origin https://github.com/TU-USUARIO/TU-REPOSITORIO.git
+git push -u origin main
+
+// Reemplaza TU-USUARIO y TU-REPOSITORIO con tus datos reales

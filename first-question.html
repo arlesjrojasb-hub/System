@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic System Access</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="system-prompt glitch-container">
+            <div class="glitch-text main-question" data-text="Do you believe in parallel cosmos to our own?">
+                Do you believe in parallel cosmos to our own?
+            </div>
+            
+            <div class="button-container">
+                <button class="cosmic-button" onclick="goToYes()">YES</button>
+                <button class="cosmic-button" onclick="goToNo()">NO</button>
+            </div>
+        </div>
+    </div>
+    
+    <button class="nav-button" onclick="forceExit()">← EXIT</button>
+    
+    <audio id="ambientSound" loop>
+        <source src="ambient.mp3" type="audio/mpeg">
+        <source src="ambient.ogg" type="audio/ogg">
+    </audio>
+    
+    <script src="script.js"></script>
+    <script>
+        // Check if device type is selected, if not redirect to device selection
+        document.addEventListener('DOMContentLoaded', () => {
+            const deviceType = localStorage.getItem('deviceType');
+            if (!deviceType) {
+                window.location.href = 'index.html';
+                return;
+            }
+            applyDeviceMode();
+        });
+    </script>
+</body>
+</html>

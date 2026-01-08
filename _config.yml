@@ -1,0 +1,29 @@
+# GitHub Pages Configuration
+title: "Cosmic System Access"
+description: "A techno-nihilism exploration of the Second Cosmos"
+
+# Build settings
+markdown: kramdown
+highlighter: rouge
+
+# Exclude files from processing
+exclude:
+  - README.md
+  - .gitignore
+  - desktop.ini
+  - Desktop.lnk
+  - Downloads.lnk
+
+# Include all HTML files
+include:
+  - "*.html"
+  - "*.css"
+  - "*.js"
+
+# GitHub Pages specific settings
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+
+# Disable Jekyll processing for pure HTML sites
+permalink: none

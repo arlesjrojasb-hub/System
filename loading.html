@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Access Loading</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="system-prompt">
+            <div class="loading-text">
+                Wait<span id="dots">...</span>
+            </div>
+            
+            <div class="loading-bar-container">
+                <div class="loading-bar" id="loadingBar"></div>
+            </div>
+        </div>
+    </div>
+    
+    <audio id="ambientSound" loop>
+        <source src="ambient.mp3" type="audio/mpeg">
+        <source src="ambient.ogg" type="audio/ogg">
+    </audio>
+    
+    <script src="script.js"></script>
+    <script>
+        // Check if user has visited all required pages
+        function checkProgress() {
+            const visited = JSON.parse(localStorage.getItem('visitedPages') || '[]');
+            const requiredPages = ['info-section', 'cosmology.html', 'individuals.html', 'lycoria.html', 'credits.html', 'a03.html', 'vesper.html', 'power-system.html', 'cosmic-errors.html', 'unique-abilities.html', 'immortality-types.html', 'mana-system.html', 'races-map.html'];
+            
+            // Debug: show what pages have been visited
+            console.log('Visited pages:', visited);
+            console.log('Required pages:', requiredPages);
+            
+            let hasVisitedAll = true;
+            for (let page of requiredPages) {
+                if (!visited.includes(page)) {
+                    console.log('Missing page:', page);
+                    hasVisitedAll = false;
+                    break;
+                }
+            }
+            
+            console.log('Has visited all:', hasVisitedAll);
+            return hasVisitedAll;
+        }
+        
+        // Animate loading bar
+        function animateLoading() {
+            const loadingBar = document.getElementById('loadingBar');
+            const dots = document.getElementById('dots');
+            let progress = 0;
+            let dotCount = 0;
+            
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress > 100) progress = 100;
+                
+                loadingBar.style.width = progress + '%';
+                
+                // Animate dots
+                dotCount = (dotCount + 1) % 4;
+                dots.textContent = '.'.repeat(dotCount);
+                
+                if (progress >= 100) {
+                    clearInterval(progressInterval);
+                    setTimeout(() => {
+                        if (checkProgress()) {
+                            window.location.href = 'final-access.html';
+                        } else {
+                            window.location.href = 'debug.html';
+                        }
+                    }, 1000);
+                }
+            }, 200);
+        }
+        
+        // Start loading animation when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            startAudio();
+            setTimeout(animateLoading, 500);
+        });
+    </script>
+</body>
+</html>

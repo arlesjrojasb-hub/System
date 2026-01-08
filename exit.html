@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Exit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="exit-container">
+        <div class="glitch-text exit-text">
+            Exiting the system...
+        </div>
+    </div>
+    
+    <audio id="ambientSound" loop>
+        <source src="ambient.mp3" type="audio/mpeg">
+        <source src="ambient.ogg" type="audio/ogg">
+    </audio>
+    
+    <script src="script.js"></script>
+    <script>
+        // Auto-exit after 3 seconds
+        performExit();
+    </script>
+</body>
+</html>

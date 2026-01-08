@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Access Control</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Ensure cursor is visible in debug */
+        * { cursor: default !important; }
+        button { cursor: pointer !important; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="system-prompt">
+            <div class="credits-text" style="color: #ff4444;">
+                ACCESS DENIED - DEBUG MODE
+            </div>
+            
+            <div class="credits-text" style="font-size: 1rem; margin: 1rem 0;">
+                You must visit all sections before accessing the system
+            </div>
+            
+            <div id="visitedList" style="margin: 2rem 0; color: #00ffff; font-family: monospace; text-align: left;"></div>
+            
+            <div style="margin-top: 2rem;">
+                <button class="cosmic-button" onclick="clearVisited()">CLEAR PROGRESS</button>
+                <button class="cosmic-button" onclick="goBack()" style="margin-left: 1rem;">RETURN TO MENU</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showVisited() {
+            const visited = JSON.parse(localStorage.getItem('visitedPages') || '[]');
+            const required = [
+                { page: 'info-section', name: 'INFO Section' },
+                { page: 'cosmology.html', name: 'Ruan Lúan Cosmology' },
+                { page: 'individuals.html', name: 'Important Individuals' },
+                { page: 'lycoria.html', name: 'Lycoria Aconite File' },
+                { page: 'credits.html', name: 'Credits Section' },
+                { page: 'a03.html', name: 'A.07 File' },
+                { page: 'vesper.html', name: 'Vesper File' },
+                { page: 'power-system.html', name: 'Power System' },
+                { page: 'cosmic-errors.html', name: 'Cosmic Errors' },
+                { page: 'unique-abilities.html', name: 'Unique Abilities' },
+                { page: 'immortality-types.html', name: 'Immortality Types' },
+                { page: 'mana-system.html', name: 'Mana System' },
+                { page: 'races-map.html', name: 'Races Map' }
+            ];
+            
+            let html = '<div style="margin-bottom: 1rem;"><strong>PROGRESS REPORT:</strong></div>';
+            
+            required.forEach(item => {
+                const status = visited.includes(item.page) ? '✓' : '✗';
+                const color = visited.includes(item.page) ? '#00ff00' : '#ff4444';
+                html += `<div style="color: ${color}; margin: 0.5rem 0;">${status} ${item.name}</div>`;
+            });
+            
+            const completedCount = required.filter(item => visited.includes(item.page)).length;
+            html += `<div style="margin-top: 1rem; color: #00ffff;"><strong>Completed: ${completedCount}/${required.length}</strong></div>`;
+            
+            document.getElementById('visitedList').innerHTML = html;
+        }
+        
+        function clearVisited() {
+            localStorage.removeItem('visitedPages');
+            showVisited();
+            alert('Visited pages cleared!');
+        }
+        
+        function goBack() {
+            window.location.href = 'access-menu.html';
+        }
+        
+        // Show visited pages on load
+        document.addEventListener('DOMContentLoaded', showVisited);
+    </script>
+</body>
+</html>
